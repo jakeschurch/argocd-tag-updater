@@ -1,7 +1,9 @@
 # Path selection uses OR; every filtered check includes its own CI definitions.
-# # go:test stays unconditional as the repository regression backstop: controller/source
-# tests read CRDs and repository fixtures. Unknown paths must not produce an empty green
-# plan.
+# Build and test checks (go:test, nix:bundle) are queueOnly: the merge queue runs every
+# check on the exact candidate, so PR runs keep only the fast checks, selected by
+# paths. A PR whose paths select none posts green with no check run. A path under
+# no tracked top-level name makes an unknown-path fact true, which selects every
+# PR check (fail-safe).
 # Native checks qualified before queue activation; every selected check blocks landing.
 apiVersion: ci.foundrybox.dev/v1alpha1
 kind: CheckSuite
@@ -16,15 +18,194 @@ spec:
   checkout:
     url: ssh://git@forgejo-ssh.forgejo.svc.cluster.local:22/jake/argocd-tag-updater.git
     deployKeySecret: argocd-tag-updater-margo-readonly
+  # unknown-path-*: the complement of docs and the top-level names tracked when this was
+  # written (complement() of foundrybox test/generate-foundry-selection.py).
+  # A path under no tracked name selects every PR check.
+  facts:
+    - name: unknown-path-0
+      paths:
+        - '[^.Racdfgiv]*/**'
+        - ./**
+        - .[^gr]*/**
+        - .g/**
+        - .g[^i]*/**
+        - .gi/**
+        - .gi[^t]*/**
+        - .git/**
+        - .git[^i]*/**
+        - .giti/**
+        - .giti[^g]*/**
+        - .gitig/**
+        - .gitig[^n]*/**
+        - .gitign/**
+        - .gitign[^o]*/**
+        - .gitigno/**
+        - .gitigno[^r]*/**
+        - .gitignor/**
+        - .gitignor[^e]*/**
+        - .gitignore/*/**
+        - .gitignore?*/**
+        - .r/**
+        - .r[^e]*/**
+        - .re/**
+        - .re[^n]*/**
+        - .ren/**
+        - .ren[^o]*/**
+        - .reno/**
+        - .reno[^v]*/**
+        - .renov/**
+        - .renov[^a]*/**
+        - .renova/**
+        - .renova[^t]*/**
+        - .renovat/**
+        - .renovat[^e]*/**
+        - .renovate/**
+        - .renovate[^.]*/**
+        - .renovate./**
+        - .renovate.[^j]*/**
+        - .renovate.j/**
+        - .renovate.j[^s]*/**
+        - .renovate.js/**
+        - .renovate.js[^o]*/**
+        - .renovate.jso/**
+        - .renovate.jso[^n]*/**
+        - .renovate.json/*/**
+        - .renovate.json?*/**
+        - R/**
+        - R[^E]*/**
+        - RE/**
+        - RE[^A]*/**
+        - REA/**
+        - REA[^D]*/**
+        - READ/**
+        - READ[^M]*/**
+        - READM/**
+        - READM[^E]*/**
+        - README/**
+        - README[^.]*/**
+        - README./**
+        - README.[^m]*/**
+        - README.m/**
+        - README.m[^d]*/**
+        - README.md/*/**
+        - README.md?*/**
+        - a/**
+        - a[^p]*/**
+        - ap/**
+        - ap[^i]*/**
+        - api?*/**
+        - c/**
+        - c[^himo]*/**
+        - ch/**
+        - ch[^a]*/**
+        - cha/**
+        - cha[^r]*/**
+        - char/**
+        - char[^t]*/**
+        - chart/**
+        - chart[^s]*/**
+        - charts?*/**
+        - ci?*/**
+        - cm/**
+        - cm[^d]*/**
+        - cmd?*/**
+        - co/**
+        - co[^n]*/**
+        - con/**
+        - con[^f]*/**
+        - conf/**
+        - conf[^i]*/**
+        - confi/**
+        - confi[^g]*/**
+        - config?*/**
+        - d/**
+        - d[^o]*/**
+        - do/**
+        - do[^c]*/**
+        - doc/**
+        - doc[^s]*/**
+        - docs?*/**
+        - f/**
+        - f[^l]*/**
+        - fl/**
+        - fl[^a]*/**
+        - fla/**
+        - fla[^k]*/**
+        - flak/**
+        - flak[^e]*/**
+        - flake/**
+        - flake[^.]*/**
+        - flake./**
+        - flake.[^ln]*/**
+        - flake.l/**
+        - flake.l[^o]*/**
+        - flake.lo/**
+        - flake.lo[^c]*/**
+        - flake.loc/**
+        - flake.loc[^k]*/**
+        - flake.lock/*/**
+        - flake.lock?*/**
+        - flake.n/**
+        - flake.n[^i]*/**
+        - flake.ni/**
+        - flake.ni[^x]*/**
+        - flake.nix/*/**
+        - flake.nix?*/**
+        - g/**
+        - g[^o]*/**
+        - go/**
+        - go[^.]*/**
+        - go./**
+        - go.[^ms]*/**
+        - go.m/**
+        - go.m[^o]*/**
+        - go.mo/**
+        - go.mo[^d]*/**
+        - go.mod/*/**
+        - go.mod?*/**
+        - go.s/**
+        - go.s[^u]*/**
+        - go.su/**
+        - go.su[^m]*/**
+        - go.sum/*/**
+        - go.sum?*/**
+        - i/**
+        - i[^n]*/**
+        - in/**
+        - in[^t]*/**
+        - int/**
+        - int[^e]*/**
+        - inte/**
+        - inte[^r]*/**
+        - inter/**
+        - inter[^n]*/**
+        - intern/**
+        - intern[^a]*/**
+        - interna/**
+        - interna[^l]*/**
+        - internal?*/**
+        - v/**
+        - v[^e]*/**
+        - ve/**
+        - ve[^n]*/**
+        - ven/**
+        - ven[^d]*/**
+        - vend/**
+        - vend[^o]*/**
+        - vendo/**
+        - vendo[^r]*/**
+        - vendor?*/**
   checks:
     # testReport runs go vet and go test -json in one derivation and keeps the
     # JSON when either fails, so the check covers vet as well.
     - name: go:test
+      queueOnly: true
       template: nix-go-test
       kind: test
       params:
         attr: .#testReport
     - name: gofmt
+      whenFacts: ["unknown-path-0"]
       paths:
         - "**/*.go"
         - "**/.gitattributes"
@@ -41,6 +222,7 @@ spec:
         - go.work.sum
       template: gofmt-check
     - name: vendor:drift
+      whenFacts: ["unknown-path-0"]
       paths:
         - "**/*.go"
         - "**/.gitattributes"
@@ -61,6 +243,7 @@ spec:
       params:
         command: go mod vendor
     - name: nix:bundle
+      queueOnly: true
       paths:
         - api/**
         - cmd/**

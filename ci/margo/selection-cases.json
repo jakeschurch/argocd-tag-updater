@@ -22,18 +22,14 @@
       "changed": [
         "docs/new.md"
       ],
-      "selected": [
-        "go:test"
-      ]
+      "selected": []
     },
     {
       "name": "app",
       "changed": [
         "charts/argocd-tag-updater/templates/deployment.yaml"
       ],
-      "selected": [
-        "go:test"
-      ]
+      "selected": []
     },
     {
       "name": "go",
@@ -41,10 +37,8 @@
         "internal/source/nix.go"
       ],
       "selected": [
-        "go:test",
         "gofmt",
-        "vendor:drift",
-        "nix:bundle"
+        "vendor:drift"
       ]
     },
     {
@@ -52,9 +46,7 @@
       "changed": [
         "config/crd/updater.argocd.io_tagupdaters.yaml"
       ],
-      "selected": [
-        "go:test"
-      ]
+      "selected": []
     },
     {
       "name": "vendor-metadata",
@@ -62,9 +54,7 @@
         "vendor/modules.txt"
       ],
       "selected": [
-        "go:test",
-        "vendor:drift",
-        "nix:bundle"
+        "vendor:drift"
       ]
     },
     {
@@ -73,7 +63,6 @@
         ".gitignore"
       ],
       "selected": [
-        "go:test",
         "vendor:drift"
       ]
     },
@@ -83,7 +72,8 @@
         "future/data.bin"
       ],
       "selected": [
-        "go:test"
+        "gofmt",
+        "vendor:drift"
       ]
     },
     {
@@ -92,10 +82,8 @@
         "ci/margo/rendered/checks.json"
       ],
       "selected": [
-        "go:test",
         "gofmt",
-        "vendor:drift",
-        "nix:bundle"
+        "vendor:drift"
       ]
     },
     {
@@ -104,10 +92,8 @@
         "flake.lock"
       ],
       "selected": [
-        "go:test",
         "gofmt",
-        "vendor:drift",
-        "nix:bundle"
+        "vendor:drift"
       ]
     },
     {
@@ -116,11 +102,23 @@
         "ci/margo/check.sh"
       ],
       "selected": [
-        "go:test",
         "gofmt",
-        "vendor:drift",
-        "nix:bundle"
+        "vendor:drift"
+      ]
+    },
+    {
+      "name": "unknown-root-file",
+      "changed": [
+        "NOTES.txt"
+      ],
+      "selected": [
+        "gofmt",
+        "vendor:drift"
       ]
     }
+  ],
+  "queueOnly": [
+    "go:test",
+    "nix:bundle"
   ]
 }
