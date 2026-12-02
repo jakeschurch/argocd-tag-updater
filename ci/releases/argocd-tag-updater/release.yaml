@@ -7,3 +7,14 @@ metadata:
     argocd.argoproj.io/sync-options: Prune=false,Delete=false
 spec:
   queue: argocd-tag-updater
+  beforeDeploy:
+    steps:
+      - template: nix-artifacts
+        required: true
+  afterDeploy:
+    steps:
+      - template: fleet-pin
+        required: true
+        params:
+          volumes: argocd-tag-updater-bundle
+          mode: write
