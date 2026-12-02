@@ -31,6 +31,9 @@ spec:
             driver: nix.csi.store
             volumeAttributes:
               flakeRef: {{ .Values.nixMount.flakeRef | quote }}
+              {{- with .Values.nixMount.storePath }}
+              storePath: {{ . | quote }}
+              {{- end }}
         {{- if .Values.git.sshKey.enabled }}
         - name: github-deploy-key
           secret:
@@ -45,7 +48,11 @@ spec:
         {{- end }}
       containers:
         - name: controller
+          {{- if .Values.image.digest }}
+          image: "{{ .Values.image.repository }}@{{ .Values.image.digest }}"
+          {{- else }}
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          {{- end }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           command:
             - {{ .Values.command }}
