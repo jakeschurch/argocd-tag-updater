@@ -31,9 +31,6 @@ spec:
             driver: nix.csi.store
             volumeAttributes:
               flakeRef: {{ .Values.nixMount.flakeRef | quote }}
-              {{- with .Values.nixMount.storePath }}
-              storePath: {{ . | quote }}
-              {{- end }}
         {{- if .Values.git.sshKey.enabled }}
         - name: github-deploy-key
           secret:

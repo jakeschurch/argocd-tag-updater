@@ -19,7 +19,6 @@ leaderElect: true
 # patches on every new argocd-tag-updater build (see homelab tag-updater CR).
 nixMount:
   flakeRef: github:jakeschurch/argocd-tag-updater#packages.x86_64-linux.argocd-tag-updater-bundle
-  storePath: ""
   mountPath: /nix-dynamic/argocd-tag-updater
 
 # Mounts an SSH deploy key + a classic PAT for git access. The controller
