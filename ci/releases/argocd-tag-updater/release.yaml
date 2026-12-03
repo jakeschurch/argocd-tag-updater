@@ -8,14 +8,17 @@ metadata:
     ci.foundrybox.dev/cutover-revision: dd3dc384cabe9e1124fce3c8e10e714eb9594471
 spec:
   queue: argocd-tag-updater
+  artifacts:
+    - name: argocd-tag-updater-bundle
+      package: argocd-tag-updater-bundle
   beforeDeploy:
     steps:
       - template: nix-artifacts
         required: true
+        publishes:
+          - argocd-tag-updater-bundle
   afterDeploy:
     steps:
-      - template: fleet-pin
+      - name: argocd-tag-updater-fleet
+        template: argocd-tag-updater-fleet
         required: true
-        params:
-          volumes: argocd-tag-updater-bundle
-          mode: write
