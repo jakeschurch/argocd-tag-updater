@@ -242,6 +242,13 @@ spec:
       template: generate-drift
       params:
         command: go mod vendor
+    - name: chart:image
+      template: argocd-tag-updater-chart-image
+      required: true
+      whenFacts: ["unknown-path-0"]
+      paths:
+        - charts/argocd-tag-updater/**
+        - ci/margo/**
     - name: nix:bundle
       queueOnly: true
       paths:

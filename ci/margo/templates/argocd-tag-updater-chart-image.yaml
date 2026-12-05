@@ -1,0 +1,18 @@
+apiVersion: ci.foundrybox.dev/v1alpha1
+kind: CheckTemplate
+metadata:
+  name: argocd-tag-updater-chart-image
+spec:
+  runner: command
+  image: harbor.oci-registry.svc.cluster.local/foundry/ci-tools-nonroot@sha256:cb389d563cd9f11c1e7b7f0b68fd0c143f87271d9e8d922c55755044f81dca26
+  command:
+    - bash charts/argocd-tag-updater/image_test.sh
+  readOnlyRootFilesystem: true
+  resources:
+    requests:
+      cpu: 100m
+      memory: 64Mi
+    limits:
+      memory: 411Mi
+  placement: {schedulerName: ci-packing}
+  deadline: 10m
