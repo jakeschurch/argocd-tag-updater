@@ -21,3 +21,5 @@ spec:
       - name: argocd-tag-updater-fleet
         template: argocd-tag-updater-fleet
         required: true
+        params:
+          mode: write
