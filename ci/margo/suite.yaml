@@ -200,10 +200,10 @@ spec:
     # JSON when either fails, so the check covers vet as well.
     - name: go:test
       queueOnly: true
-      template: nix-go-test
+      template: margo-nix-go-test
       kind: test
       params:
-        attr: .#testReport
+        attr: packages.x86_64-linux.testReport
     - name: gofmt
       whenFacts: ["unknown-path-0"]
       paths:
@@ -261,9 +261,9 @@ spec:
         - mise.toml
         - go.work
         - go.work.sum
-      template: nix-build
+      template: margo-nix-build
       required: true
       params:
         # The bundle is what the main build tags and the type:nix TagUpdater
         # deploys, so the check builds the same attribute.
-        attr: .#argocd-tag-updater-bundle
+        attr: packages.x86_64-linux.argocd-tag-updater-bundle
