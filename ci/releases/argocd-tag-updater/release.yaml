@@ -12,7 +12,8 @@ spec:
       package: argocd-tag-updater-bundle
   beforeDeploy:
     steps:
-      - template: nix-artifacts
+      - name: nix-artifacts
+        template: nix-artifacts-csi
         required: true
         publishes:
           - argocd-tag-updater-bundle
