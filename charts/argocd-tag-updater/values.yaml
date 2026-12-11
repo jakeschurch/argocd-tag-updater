@@ -6,6 +6,7 @@ replicaCount: 2
 image:
   repository: registry.jakeschurch.com/scratch
   tag: latest
+  digest: ""
   pullPolicy: IfNotPresent
 
 # Path to the controller binary inside the mounted nix bundle.

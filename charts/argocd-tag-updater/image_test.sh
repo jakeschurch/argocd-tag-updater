@@ -19,3 +19,9 @@ assert_image() {
 assert_image registry.invalid/controller:chart-test \
   --set-string image.repository=registry.invalid/controller \
   --set-string image.tag=chart-test
+
+digest=sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+assert_image "registry.invalid/controller@$digest" \
+  --set-string image.repository=registry.invalid/controller \
+  --set-string image.tag=chart-test \
+  --set-string "image.digest=$digest"
