@@ -29,7 +29,9 @@
       "changed": [
         "charts/argocd-tag-updater/templates/deployment.yaml"
       ],
-      "selected": []
+      "selected": [
+        "chart:image"
+      ]
     },
     {
       "name": "go",
@@ -73,7 +75,8 @@
       ],
       "selected": [
         "gofmt",
-        "vendor:drift"
+        "vendor:drift",
+        "chart:image"
       ]
     },
     {
@@ -83,7 +86,8 @@
       ],
       "selected": [
         "gofmt",
-        "vendor:drift"
+        "vendor:drift",
+        "chart:image"
       ]
     },
     {
@@ -103,7 +107,8 @@
       ],
       "selected": [
         "gofmt",
-        "vendor:drift"
+        "vendor:drift",
+        "chart:image"
       ]
     },
     {
@@ -113,7 +118,8 @@
       ],
       "selected": [
         "gofmt",
-        "vendor:drift"
+        "vendor:drift",
+        "chart:image"
       ]
     }
   ],
